@@ -1,5 +1,5 @@
 name: Feature request
-description: Describe a NuHeat Beta improvement.
+description: Describe a Mapeheat integration improvement.
 title: '[Feature]: '
 labels:
 - enhancement
@@ -31,7 +31,7 @@ body:
 - type: input
   id: integration_version
   attributes:
-    label: NuHeat Beta version, if relevant
+    label: Installed version shown by HACS, if relevant
     placeholder: Unknown is OK
   validations:
     required: false

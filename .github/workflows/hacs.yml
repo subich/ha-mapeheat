@@ -20,5 +20,5 @@ jobs:
         with:
           category: integration
           comment: 'false'
-          # Retains Core's domain; this action checks custom brands only.
+          # No brand assets are published for the mapeheat domain.
           ignore: brands

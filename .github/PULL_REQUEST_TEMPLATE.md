@@ -5,8 +5,7 @@
 ## Related work
 
 - Issue:
-- OpenSpec change (if applicable; small docs corrections can say N/A):
-- Core/SDK counterpart or follow-up (if applicable):
+- Upstream NuHeat beta change being ported (if applicable):
 
 ## Verification
 
@@ -14,7 +13,7 @@
 
 ## Compatibility and release impact
 
-<!-- For runtime changes: explain effects on existing entries, entity/device IDs, OAuth/provider associations, migration/rollback, pending commands and Core handoff. Explain beta/Core differences. For docs-only work: N/A is fine. -->
+<!-- For runtime changes: explain effects on existing entries, entity/device IDs, OAuth/provider associations and pending commands. For docs-only work: N/A is fine. -->
 
 - Runtime or dependency changes:
 - Release or HACS instructions affected:
@@ -26,8 +25,8 @@
 
 - [ ] The scope and validation above match the actual changes.
 - [ ] Relevant stale-read, failure, rapid-command, timeout and unload cases are covered, or not applicable.
-- [ ] Existing NuHeat identity, credentials and migration safeguards are preserved, or not affected.
+- [ ] Existing Mapeheat entry, entity and device identities and OAuth provider choices are preserved, or not affected.
 - [ ] Examples, logs and attachments contain no private identifiers or account credentials.
 - [ ] Documentation describes the current behavior and separates observations from assumptions.
 
-<!-- PR approval does not by itself publish a release, deploy to production, or expand Core handoff eligibility. -->
+<!-- PR approval does not by itself publish a release. -->
