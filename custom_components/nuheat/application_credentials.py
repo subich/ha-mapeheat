@@ -63,4 +63,4 @@ async def async_get_description_placeholders(
     hass: HomeAssistant,
 ) -> dict[str, str]:
     """Describe where users obtain legitimate application credentials."""
-    return {"docs_url": "https://api.nam.mynuheat.com/"}
+    return {"docs_url": "https://api.mymapeheat.com/"}

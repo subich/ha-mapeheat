@@ -5,8 +5,11 @@ from datetime import timedelta
 DOMAIN = "nuheat"
 CONF_PUSH_UPDATES = "enable_push_updates"
 CONF_SERIAL_NUMBER = "serial_number"
-AUTHORIZE_URL = "https://identity.nam.mynuheat.com/connect/authorize"
-TOKEN_URL = "https://identity.nam.mynuheat.com/connect/token"
+# MapeHeat fork: Mapei accounts live on their own Chemelex identity server and
+# API host. The API docs at api.mymapeheat.com name identity.mymapeheat.com.
+AUTHORIZE_URL = "https://identity.mymapeheat.com/connect/authorize"
+TOKEN_URL = "https://identity.mymapeheat.com/connect/token"
+API_BASE_URL = "https://api.mymapeheat.com"
 OAUTH_SCOPES = ("openid", "openapi", "offline_access")
 
 SCAN_INTERVAL = timedelta(minutes=5)

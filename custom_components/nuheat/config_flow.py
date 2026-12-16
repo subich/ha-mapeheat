@@ -28,7 +28,7 @@ from .account_identity import (
     account_subject_from_entry_data,
 )
 from .application_credentials import CommunityOAuth2Implementation
-from .const import CONF_PUSH_UPDATES, DOMAIN, OAUTH_SCOPES
+from .const import API_BASE_URL, CONF_PUSH_UPDATES, DOMAIN, OAUTH_SCOPES
 from .oauth_setup import async_ensure_community_credentials
 from .migration import (
     OAUTH_CONFIG_ENTRY_VERSION,
@@ -120,7 +120,11 @@ class NuHeatConfigFlow(
         async def async_access_token(force_refresh: bool) -> str:
             return token[CONF_ACCESS_TOKEN]
 
-        api = NuHeatClient(async_get_clientsession(self.hass), async_access_token)
+        api = NuHeatClient(
+            async_get_clientsession(self.hass),
+            async_access_token,
+            base_url=API_BASE_URL,
+        )
         try:
             account = await api.get_account()
             thermostats = await api.list_thermostats()

@@ -63,7 +63,7 @@ def test_account_entry_data_validation() -> None:
 async def test_application_credentials_description(hass: HomeAssistant) -> None:
     """Test the development credential documentation link."""
     assert await async_get_description_placeholders(hass) == {
-        "docs_url": "https://api.nam.mynuheat.com/"
+        "docs_url": "https://api.mymapeheat.com/"
     }
 
 
@@ -117,8 +117,9 @@ async def test_api_access_token_callback_translation(
     oauth_session.async_ensure_token_valid = AsyncMock(side_effect=[None, error])
     access_token_callback = None
 
-    def make_api(_session, callback, *, include_schedule_details):
+    def make_api(_session, callback, *, include_schedule_details, base_url):
         assert include_schedule_details is True
+        assert base_url == "https://api.mymapeheat.com"
         nonlocal access_token_callback
         access_token_callback = callback
         return MagicMock()

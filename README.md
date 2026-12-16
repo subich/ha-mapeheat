@@ -1,4 +1,14 @@
-# NuHeat Beta for Home Assistant
+# NuHeat Beta for Home Assistant — MapeHeat fork
+
+> [!NOTE]
+> This fork points [kilo-WATT/nuheat-hacs-beta](https://github.com/kilo-WATT/nuheat-hacs-beta)
+> at Mapei's MapeHeat servers, for the Mapeheat Thermo Connect (a rebranded NuHeat Signature).
+> MapeHeat accounts sign in at `identity.mymapeheat.com` and use the API at `api.mymapeheat.com`,
+> so the upstream beta rejects them. The functional change is four files: `const.py`, `__init__.py`,
+> `config_flow.py` and `application_credentials.py`. Everything below is the upstream README.
+> It uses the same `nuheat` domain, so it cannot run next to the NuHeat version.
+> Releases are tagged `v<upstream tag>-mapeheat.<n>`.
+
 
 Restore NuHeat after the Chemelex API migration, keeping the existing `nuheat`
 domain, thermostat entities, devices, dashboard and automation references.

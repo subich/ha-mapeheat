@@ -47,6 +47,7 @@ from custom_components.nuheat.climate import (
     async_setup_entry as async_setup_climate,
 )
 from custom_components.nuheat.const import (
+    API_BASE_URL,
     AUTHORIZE_URL,
     DOMAIN,
     OAUTH_SCOPES,
@@ -92,9 +93,10 @@ ACCOUNT_SUBJECT = "synthetic-account-subject"
 
 
 def test_official_oauth_endpoints_and_scopes() -> None:
-    """Test OAuth constants match the current official NAM documentation."""
-    assert AUTHORIZE_URL == "https://identity.nam.mynuheat.com/connect/authorize"
-    assert TOKEN_URL == "https://identity.nam.mynuheat.com/connect/token"
+    """Test OAuth constants point at the MapeHeat identity server and API."""
+    assert AUTHORIZE_URL == "https://identity.mymapeheat.com/connect/authorize"
+    assert TOKEN_URL == "https://identity.mymapeheat.com/connect/token"
+    assert API_BASE_URL == "https://api.mymapeheat.com"
     assert OAUTH_SCOPES == ("openid", "openapi", "offline_access")
 
 
@@ -1335,7 +1337,8 @@ async def test_config_flow_client_uses_access_token_callback(
     """Test the config-flow API client receives its OAuth token callback."""
 
     class CallbackClient:
-        def __init__(self, _session, callback) -> None:
+        def __init__(self, _session, callback, *, base_url) -> None:
+            assert base_url == "https://api.mymapeheat.com"
             self._callback = callback
 
         async def get_account(self) -> Account:

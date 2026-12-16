@@ -28,7 +28,7 @@ from .account_identity import (
     InvalidAccountSubjectError,
     account_subject_from_entry_data,
 )
-from .const import CONF_PUSH_UPDATES, DOMAIN
+from .const import API_BASE_URL, CONF_PUSH_UPDATES, DOMAIN
 from .coordinator import NuHeatCoordinator
 from .migration import (
     OAUTH_CONFIG_ENTRY_VERSION,
@@ -101,7 +101,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: NuHeatConfigEntry) -> bo
         raise ConfigEntryNotReady("Unable to refresh NuHeat authorization") from err
 
     api = NuHeatClient(
-        async_get_clientsession(hass), async_access_token, include_schedule_details=True
+        async_get_clientsession(hass),
+        async_access_token,
+        include_schedule_details=True,
+        base_url=API_BASE_URL,
     )
     coordinator = NuHeatCoordinator(hass, entry, api)
     try:
