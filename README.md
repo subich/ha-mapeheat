@@ -74,12 +74,14 @@ range, YAML examples for the hold action and how commands are confirmed.
 
 ## Releases
 
-Releases are GitHub releases tagged with plain semver, such as `v0.1.0`, with no
-suffix. The tag matches `version` in `manifest.json`. Pick a release in HACS
-rather than `main`.
+Releases are GitHub releases tagged with semver, such as `v0.2.0`, with no
+suffix. Betas use a semver pre-release, such as `v0.2.0-beta.1`, and are marked
+as pre-releases on GitHub. The tag matches `version` in `manifest.json`. Pick a
+release in HACS rather than `main`; to see betas, turn on **Show beta versions**
+for the repository in HACS.
 
-`v0.1.0` is the first release of the separate `mapeheat` integration. Earlier
-tags in this repository are not Mapeheat releases:
+`v0.2.0-beta.1` is the first release of the separate `mapeheat` integration.
+Earlier tags in this repository are not Mapeheat releases:
 
 - `v0.1.0b3` to `v0.1.0b13` are upstream NuHeat beta releases.
 - `v0.1.0b13-mapeheat.1` is the earlier build under the `nuheat` domain. To

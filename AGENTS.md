@@ -18,8 +18,8 @@ kilo-WATT/nuheat-hacs-beta but no longer tracks it; port upstream fixes by hand.
 - Cover every affected control: stale reads, failed or uncertain writes, rapid
   commands, timeout, unload, units and explicit expiry where they apply.
 - Don't send thermostat commands or use a real account unless the user asks.
-- Release tags are plain semver (`v0.1.0`) matching `version` in `manifest.json`.
-  No `-mapeheat` suffix.
+- Release tags are semver (`v0.2.0`, betas `v0.2.0-beta.1`) matching `version`
+  in `manifest.json`. No `-mapeheat` suffix.
 - Checks, in a Python 3.14 venv: `python -m pytest -q`,
   `ruff check custom_components tests` and
   `ruff format --check custom_components tests`.
