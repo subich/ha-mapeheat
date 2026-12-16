@@ -27,7 +27,7 @@ body:
   attributes:
     label: Installed version shown by HACS
     description: Copy the release tag, branch or commit HACS shows for Mapeheat.
-    placeholder: v0.2.0-beta.1
+    placeholder: v0.2.0
   validations:
     required: true
 - type: input

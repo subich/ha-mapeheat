@@ -21,9 +21,9 @@ Unofficial. Install it as a HACS custom repository. Requires **Home Assistant
 
 The integration registers a shared community OAuth client on its own, so you
 don't need to enter a client ID or secret. It's the client registered for the
-NuHeat community beta. If Mapeheat's identity server rejects it, add your own
-registration under Settings > Application Credentials > **Mapeheat** and pick it
-when asked. Community sign-in needs My Home Assistant: if you don't use
+NuHeat community beta, and sign-in to a Mapeheat account with it has been tested
+and works. If it stops working, add your own registration under Settings >
+Application Credentials > **Mapeheat** and pick it when asked. Community sign-in needs My Home Assistant: if you don't use
 `default_config:`, add `my:` to `configuration.yaml` and restart.
 
 Authorize from a desktop browser. On a phone, the login link can open the
@@ -80,7 +80,8 @@ as pre-releases on GitHub. The tag matches `version` in `manifest.json`. Pick a
 release in HACS rather than `main`; to see betas, turn on **Show beta versions**
 for the repository in HACS.
 
-`v0.2.0-beta.1` is the first release of the separate `mapeheat` integration.
+`v0.2.0` is the first stable release of the separate `mapeheat` integration,
+after `v0.2.0-beta.1`.
 Earlier tags in this repository are not Mapeheat releases:
 
 - `v0.1.0b3` to `v0.1.0b13` are upstream NuHeat beta releases.
