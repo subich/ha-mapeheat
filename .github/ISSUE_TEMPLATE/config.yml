@@ -1,5 +1,5 @@
 blank_issues_enabled: true
 contact_links:
 - name: Installation and sign-in
-  url: https://github.com/subich/nuheat-mapeheat#install
+  url: https://github.com/subich/ha-mapeheat#install
   about: Install steps, the community client and moving from the nuheat-domain version.

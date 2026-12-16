@@ -44,10 +44,10 @@ explains its community use), taken from upstream commit
 too. Its maintainer reported that Chemelex approved sharing it, in a private
 message that wasn't published.
 
-That approval was reported for **NuHeat**. Nobody has reported approval from
-Mapei or Chemelex for using it with Mapeheat accounts, and it hasn't been
-confirmed that `identity.mymapeheat.com` accepts it. If sign-in is rejected,
-use your own registration.
+That approval was reported for **NuHeat**. Sign-in to a Mapeheat account with
+this client has been tested at `identity.mymapeheat.com` and works, but nobody
+has reported approval from Mapei or Chemelex for using it with Mapeheat
+accounts. If sign-in is ever rejected, use your own registration.
 
 ### Risks of a shared client
 

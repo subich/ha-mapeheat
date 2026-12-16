@@ -1,7 +1,7 @@
 # Contributing
 
 For install or sign-in help, start with the [README](README.md), then use the
-[issue chooser](https://github.com/subich/nuheat-mapeheat/issues/new/choose).
+[issue chooser](https://github.com/subich/ha-mapeheat/issues/new/choose).
 Issues and attachments are public: leave out passwords, tokens, client secrets,
 authorization headers, thermostat serial numbers, callback URLs, account names,
 backups and `.storage` files.
