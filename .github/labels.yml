@@ -1,0 +1,16 @@
+# Reviewable label catalog; not an automatic GitHub synchronization.
+- name: area:oauth
+  color: 0969DA
+  description: Mapeheat sign-in, provider selection, callbacks and token refresh
+- name: area:controls
+  color: 0969DA
+  description: Thermostat targets, modes, holds and reconciliation
+- name: area:setup
+  color: 0969DA
+  description: HACS install, config entries and moving from the nuheat-domain version
+- name: needs-info
+  color: D4C5F9
+  description: Specific non-sensitive information is needed to investigate
+- name: waiting-on-vendor
+  color: FBCA04
+  description: Progress depends on a stated Mapei or Chemelex clarification or action
