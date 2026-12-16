@@ -1,149 +1,84 @@
-# Authentication in beta 0.1.0b11
+# Authentication
 
-OAuth behavior is unchanged from v0.1.0b6. v0.1.0b11 is a regular GitHub release, visible by default in HACS.
-Explicitly select its tag; beta visibility is not required.
+## How sign-in works
 
-This unofficial beta intentionally includes the temporary shared community OAuth
-registration in `community_oauth.py`. Version v0.1.0b6 ensures that client is
-registered alongside existing NuHeat Application Credentials without overwriting
-them. Multiple providers are offered by name during fresh/legacy setup; existing
-OAuth entries retain their provider. Users choosing community credentials do not
-need to register a developer application or enter client credentials.
-Community sign-in requires `my`; enable `my:` and restart HA if not using
-`default_config:`. Custom clients keep HA's standard callback selection.
+You sign in to your own Mapeheat account on Chemelex's login page at
+`identity.mymapeheat.com`. Home Assistant never sees your password. The
+integration uses Home Assistant's standard OAuth flow:
 
-The unchanged v0.1.0b3 tag only runs this bootstrap during integration startup.
-Opening setup first can report missing credentials. Existing users can enable
-their existing entry and restart before reconnecting. The published v0.1.0b4 release
-also registers the client before the setup flow checks for providers;
-fresh installs should use v0.1.0b5 or a newer published release. v0.1.0b5 is a
-regular GitHub release and does not require beta visibility in HACS. Select the
-release tag rather than `main`, and verify that
-HACS's installed version displays that tag. See the README for branch-to-release
-instructions that retain existing NuHeat entries.
+- authorization code with S256 PKCE (128-character verifier) and state checks
+- scopes `openid openapi offline_access`
+- redirect to `https://my.home-assistant.io/redirect/oauth`, which forwards the
+  result to your own Home Assistant. If it asks, pick your instance's reachable
+  URL.
 
-Each user still signs in to their own NuHeat account on Chemelex's login page.
-The shared client registration is not an account password or a shared account
-token. Each installation receives its own account authorization and stores its
-access and refresh tokens locally in HA. Do not share those tokens, passwords,
-authorization codes, callback URLs, backups or thermostat identifiers in issues.
+No relay or hosted service of this project sits in between. Access and refresh
+tokens are stored only in your Home Assistant config entry. Each config entry is
+tied to the account subject in its token, so one Mapeheat account can only be
+added once, and reauth refuses a different account.
 
-## Login and callback
+Sign in from a desktop browser. On a phone, the link can open the installed
+Mapeheat app and break the return to Home Assistant.
 
-### Multiple legacy thermostats
+## OAuth clients
 
-For several thermostats on one NuHeat account, start **Reauthenticate / Reconnect
-NuHeat** from any matching legacy entry belonging to the account you intend to
-authorize. Sign in once on a desktop browser. Migration verifies ownership and
-consolidates the matching entries into one account entry, reusing an existing
-account entry where applicable. Existing entity IDs and registry associations
-are retained; do not delete and recreate NuHeat entries.
+The integration offers two kinds of OAuth client:
 
-Entries from another account, or devices not returned and verified during that
-attempt, are retained. A cleanup retry can also leave repair prompts temporarily.
-Retry the affected prompt after the account/device is available. If it persists,
-request help with sanitized details; do not bypass ownership checks or delete
-entries to clear the prompt. Signing in to the wrong account does not authorize
-transferring those thermostats.
+- **Mapeheat community client.** Bundled in `community_oauth.py` and registered
+  automatically, so most users enter no client ID or secret. It needs My Home
+  Assistant: if you don't use `default_config:`, add `my:` to
+  `configuration.yaml` and restart.
+- **Your own registration.** Add it under Settings > Application Credentials >
+  Mapeheat. It uses Home Assistant's normal callback. When more than one
+  client exists, setup asks which one to use, and reauth keeps the one the
+  entry already has.
 
-### Complete authorization
+### Where the community client comes from
 
-Use a desktop browser to reconnect the existing NuHeat entry. Mobile browsers
-and the Home Assistant app can hand the link to the installed NuHeat phone app
-and interrupt the return to HA. This was observed during production setup;
-desktop authorization succeeded. Normal HA mobile use works after authorization.
+The community client is the one shared by
+[SmilesGalore's NuHeat Conductor](https://github.com/SmilesGalore/HA-Nuheat-Conductor)
+([issue #3](https://github.com/SmilesGalore/HA-Nuheat-Conductor/issues/3)
+explains its community use), taken from upstream commit
+`f262c51d8e90b2998d2d30c17d74cd50d208d593`. The
+[NuHeat community beta](https://github.com/kilo-WATT/nuheat-hacs-beta) ships it
+too. Its maintainer reported that Chemelex approved sharing it, in a private
+message that wasn't published.
 
-The registered redirect is `https://my.home-assistant.io/redirect/oauth`.
-My Home Assistant forwards the authorization result to the user's HA instance;
-if prompted, select that instance's reachable URL, not a lab or example address.
-No beta-operated OAuth relay or additional hosted service is used.
+That approval was reported for **NuHeat**. Nobody has reported approval from
+Mapei or Chemelex for using it with Mapeheat accounts, and it hasn't been
+confirmed that `identity.mymapeheat.com` accepts it. If sign-in is rejected,
+use your own registration.
 
-The beta uses HA's `LocalOAuth2ImplementationWithPkce`, S256 PKCE, a
-128-character verifier, state validation and scopes `openid openapi offline_access`.
-Live checks passed fresh authorization, matching-verifier exchange, rejection of
-a deliberately incorrect verifier, API reads, refresh rotation and persistence
-across restart. See [validation](VALIDATION.md) for the test boundaries.
+### Risks of a shared client
 
-## Permission and attribution
+- The client secret is public, so it proves nothing about who is calling. On
+  its own it gives no access to anyone's thermostat: each user still signs in,
+  and the PKCE verifier must match.
+- Every user depends on one vendor-controlled registration. If it is revoked,
+  rotated, rate-limited or its callback changes, new sign-ins and token
+  refreshes can fail for everyone using it.
 
-The registration comes from
-[SmilesGalore's NuHeat Conductor integration](https://github.com/SmilesGalore/HA-Nuheat-Conductor).
-The author explains its deliberate community use in
-[issue #3](https://github.com/SmilesGalore/HA-Nuheat-Conductor/issues/3).
-The beta maintainer reports Chemelex permission to share this registration via
-a private Discord message. That report is accepted for this beta; the message
-was not independently inspected and is not published. No independently verified
-public vendor commitment or service-level guarantee is claimed.
+## Errors
 
-The integration code is derived from
-[Home Assistant Core PR #176586](https://github.com/home-assistant/core/pull/176586),
-with exact source and community-client provenance in `provenance.json`.
-The source projects use Apache-2.0; the license is included in this repository.
-This beta's shared registration must not be copied into the Core PR or the
-standalone API library.
+| Error | Meaning | What to do |
+| --- | --- | --- |
+| Authorization expired (HTTP 401 after one refresh) | The token is no longer valid. | Follow the reauthenticate prompt. |
+| Permission denied (HTTP 403) | The OAuth application lacks access. The stored token is kept and no reauth starts. | Check the application's access. Relinking with the same application may not help. |
+| Rate-limited | Mapeheat is throttling requests. | Wait for the cooldown. Don't relink. |
+| `my_required` | The community client needs My Home Assistant. | Add `my:` and restart, or use your own registration. |
 
-## Confirmed properties and remaining risks
+## Diagnostics
 
-The client secret is intentionally public in this beta. It therefore cannot
-serve as proof that a caller is a trusted installation. Possessing it alone
-does not provide a user's thermostat authorization; the user still completes
-OAuth, and the live test confirmed rejection of an incorrect PKCE verifier.
+Settings > Devices & services > Mapeheat > the entry's menu > **Download
+diagnostics** gives a snapshot from cached state. It doesn't sign in, refresh
+or send commands. It holds only:
 
-The confirmed operational dependency is one vendor-controlled registration for
-all beta users. Revocation, rotation, callback changes or registration limits
-could interrupt new logins or refreshes. Abuse, throttling and vendor revocation
-are possible failure modes, not observed incidents from this audit. There is
-no evidence here of account compromise. Shared-client permission does not
-guarantee continued service or cover unrelated registrations.
+- integration and `chemelex-nuheat` versions, and the entry state
+- device counts and whether the last update worked
+- whether a rate-limit cooldown is active
+- counts of commands still waiting for confirmation
 
-Existing credentials and account tokens survive the tested Core-candidate
-handoff. If the final official integration adopts a different client or Cloud
-Account Linking, users may need to authorize the existing entry again. The
-beta does not promise that account relinking will never be necessary.
-
-## v0.1.0b6 authorization correction
-
-Version v0.1.0b6 ensures community registration alongside stored clients,
-requires `my` explicitly for community sign-in, and presents a provider picker when
-custom credentials also exist. It does not load `my` automatically or override
-legitimate custom applications. Without `default_config:`, enable `my:` in
-`configuration.yaml`, restart HA, and retry the existing entry. These changes first appear in v0.1.0b6. See the
-[reproductions, safeguards, and remaining tester questions](OAUTH_UNAUTHORIZED_CLIENT.md).
-
-
-## Permission-error handling in v0.1.0b10
-
-The integration distinguishes HTTP 403 (application permission)
-from HTTP 401 (authorization). A 403 does not force token refresh, delete stored
-credentials or switch providers. Verify the application's endpoint permissions;
-relinking the same application may not fix them. A required read or requested
-Permanent Hold write still fails visibly; it never falls back to Manual.
-
-If v2 reads work but optional v1 details are forbidden, the entity remains based
-on v2 data. Manual/Permanent Hold can remain unresolved, and implicit temperature
-changes requiring that distinction are refused. Do not recreate the thermostat.
-Persistent 401 after the existing single refresh/retry still uses reauthentication.
-
-Rate-limit errors ask users to wait, not relink. Timeout messages report uncertain
-outcomes without exposing vendor response bodies or identifiers. Existing community
-and custom provider associations, PKCE and migration identity checks are unchanged.
-Future official Cloud relinking remains a separate, unimplemented transition.
-
-## Diagnostics in v0.1.0b10
-
-The v0.1.0b10 regular release adds a NuHeat diagnostic download. Use
-**Settings → Devices & services → NuHeat → the entry's menu → Download diagnostics**.
-The menu may require administrator access.
-
-The integration contributes only version numbers, setup state, device
-availability counts, whether a cooldown is active, and counts of pending target,
-mode and expiry confirmations. The snapshot uses cached state: it does not log
-in, refresh the account, send commands or change configuration. Setup failures
-can still produce a minimal snapshot.
-
-It excludes account/device identifiers, names, locations, URLs, temperatures,
-schedules, tokens, client credentials, raw API responses and exception messages.
-Home Assistant may include its own system metadata or identifiers in the
-download wrapper or filename. Review the complete file and filename before
-sharing it publicly. Screenshots and logs are separate and may contain private
-information; do not attach credentials, callback URLs or thermostat serials.
+It leaves out account and device identifiers, names, temperatures, schedules,
+tokens, client credentials and raw API responses. Home Assistant adds its own
+metadata to the download, so check the whole file and its name before posting
+it publicly. Never post tokens, callback URLs or thermostat serial numbers.

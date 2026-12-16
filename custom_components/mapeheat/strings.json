@@ -1,0 +1,102 @@
+{
+  "application_credentials": {
+    "description": "For development and local testing, request OAuth credentials from Mapeheat/Chemelex using the [OpenAPI documentation]({docs_url}). Do not use credentials extracted from a mobile app. An official integration should use Home Assistant Cloud Account Linking."
+  },
+  "config": {
+    "abort": {
+      "already_configured": "[%key:common::config_flow::abort::already_configured_account%]",
+      "cannot_connect": "Unable to connect to Mapeheat.",
+      "invalid_account_identity": "Mapeheat authorization did not provide a valid account identity. No settings were changed.",
+      "invalid_auth": "Mapeheat rejected the authorization.",
+      "missing_configuration": "[%key:common::config_flow::abort::oauth2_missing_configuration%]",
+      "missing_oauth_credentials": "OAuth application credentials are required for this development build. A future official Home Assistant integration should use centrally managed credentials.",
+      "reauth_account_mismatch": "The linked Mapeheat account does not match the existing account.",
+      "my_required": "Mapeheat community sign-in requires My Home Assistant. If you do not use `default_config:`, add `my:` to `configuration.yaml`, restart Home Assistant and try again. Users with their own OAuth application can select its Application Credentials instead.",
+      "permission_denied": "Mapeheat denied application permission. Verify the application has access, then try again.",
+      "rate_limited": "Mapeheat is temporarily rate-limited. Wait for the cooldown, then try again."
+    },
+    "step": {
+      "pick_implementation": {
+        "data": {
+          "implementation": "[%key:common::config_flow::data::implementation%]"
+        },
+        "data_description": {
+          "implementation": "[%key:common::config_flow::description::implementation%]"
+        },
+        "title": "[%key:common::config_flow::title::oauth2_pick_implementation%]"
+      },
+      "reauth_confirm": {
+        "description": "The authorization for {account} has expired. Link the account again.",
+        "title": "Relink Mapeheat"
+      }
+    }
+  },
+  "entity": {
+    "climate": {
+      "thermostat": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "run_schedule": "Run schedule",
+              "temporary_hold": "Temporary hold",
+              "permanent_hold": "Permanent hold"
+            }
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "unsupported_preset": {
+      "message": "The preset {preset} is not supported by Mapeheat."
+    },
+    "unsupported_state": {
+      "message": "Mapeheat reported thermostat state {state}, which cannot be controlled safely. Refresh before retrying."
+    },
+    "invalid_hold_time": {
+      "message": "Choose a hold expiry at least two seconds in the future. Fractions of a second are dropped; network delay can still cause rejection. Ambiguous or nonexistent local times require a valid explicit UTC offset."
+    },
+    "invalid_hold_temperature": {
+      "message": "Choose a finite temperature within the thermostat's supported range, using Home Assistant's temperature unit."
+    },
+    "rate_limited": {
+      "message": "Mapeheat is rate-limited. Retry after {seconds} seconds; this command was not queued."
+    },
+    "permission_denied": {
+      "message": "Mapeheat denied application permission. Verify application access; relinking the same application may not resolve it."
+    },
+    "request_timeout": {
+      "message": "Mapeheat did not finish within the request deadline. The command outcome may be uncertain. Check the app before repeating it."
+    },
+    "write_unconfirmed": {
+      "message": "Mapeheat accepted the command, but readback failed. Confirmation is pending; check the app before repeating it."
+    }
+  },
+  "services": {
+    "set_temporary_hold": {
+      "name": "Set temporary hold",
+      "description": "Hold a target until a future date and time. Local times use Home Assistant's timezone.",
+      "fields": {
+        "temperature": {
+          "name": "Target temperature",
+          "description": "Target in Home Assistant's temperature unit (Celsius or Fahrenheit)."
+        },
+        "hold_until": {
+          "name": "Hold until",
+          "description": "Future expiry in Home Assistant's timezone. Use an explicit UTC offset for ambiguous local times."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mapeheat updates",
+        "description": "Optional experimental push notifications trigger a fresh cloud read after changes in the Mapeheat app or thermostat. Five-minute polling remains enabled. Turn this off to return to polling only.",
+        "data": {
+          "enable_push_updates": "Enable push-triggered updates (experimental)"
+        }
+      }
+    }
+  }
+}
