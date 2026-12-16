@@ -30,6 +30,9 @@ Authorize from a desktop browser. On a phone, the login link can open the
 installed Mapeheat app and break the return to Home Assistant. After setup, the
 Home Assistant mobile app works as usual.
 
+See [authentication](docs/AUTHENTICATION.md) for how sign-in works, where the
+community client comes from and what sign-in errors mean.
+
 ### Moving from the earlier `nuheat`-domain version
 
 Earlier releases of this repository ran under the `nuheat` domain. There's no
@@ -66,13 +69,32 @@ outcome is uncertain. Writes are never repeated automatically.
 Polling runs every five minutes. You can turn on push-triggered updates
 (experimental) in the integration's options.
 
+See [controls](docs/CONTROLS.md) for what each mode and preset does, the target
+range, YAML examples for the hold action and how commands are confirmed.
+
+## Releases
+
+Releases are GitHub releases tagged with plain semver, such as `v0.1.0`, with no
+suffix. The tag matches `version` in `manifest.json`. Pick a release in HACS
+rather than `main`.
+
+`v0.1.0` is the first release of the separate `mapeheat` integration. Earlier
+tags in this repository are not Mapeheat releases:
+
+- `v0.1.0b3` to `v0.1.0b13` are upstream NuHeat beta releases.
+- `v0.1.0b13-mapeheat.1` is the earlier build under the `nuheat` domain. To
+  move off it, see [Moving from the earlier `nuheat`-domain
+  version](#moving-from-the-earlier-nuheat-domain-version).
+
 ## Support
 
-Report problems in [issues](https://github.com/subich/nuheat-mapeheat/issues).
+Report problems in [issues](https://github.com/subich/nuheat-mapeheat/issues/new/choose).
 Remove credentials, tokens, serial numbers, callback URLs and account details
 from anything you post.
 
 ## Development
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the full checklist.
 
 ```sh
 python -m pip install -r requirements-test.txt   # inside a Python 3.14 venv
