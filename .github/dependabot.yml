@@ -8,14 +8,6 @@ updates:
     groups:
       actions:
         patterns: ['*']
-  - package-ecosystem: npm
-    directory: /
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 2
-    groups:
-      development-tooling:
-        patterns: ['*']
   - package-ecosystem: pip
     directory: /
     schedule:

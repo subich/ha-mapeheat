@@ -1,0 +1,22 @@
+{
+  "domain": "mapeheat",
+  "name": "Mapeheat",
+  "codeowners": [
+    "@subich"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "application_credentials"
+  ],
+  "documentation": "https://github.com/subich/nuheat-mapeheat#readme",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/subich/nuheat-mapeheat/issues",
+  "loggers": [
+    "chemelex_nuheat"
+  ],
+  "requirements": [
+    "chemelex-nuheat==0.1.5"
+  ],
+  "version": "0.1.0"
+}
