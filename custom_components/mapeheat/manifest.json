@@ -8,10 +8,10 @@
   "dependencies": [
     "application_credentials"
   ],
-  "documentation": "https://github.com/subich/nuheat-mapeheat#readme",
+  "documentation": "https://github.com/subich/ha-mapeheat#readme",
   "integration_type": "hub",
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://github.com/subich/nuheat-mapeheat/issues",
+  "issue_tracker": "https://github.com/subich/ha-mapeheat/issues",
   "loggers": [
     "chemelex_nuheat"
   ],

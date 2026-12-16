@@ -12,7 +12,7 @@ Unofficial. Install it as a HACS custom repository. Requires **Home Assistant
 
 ## Install
 
-1. In HACS > Custom repositories, add `https://github.com/subich/nuheat-mapeheat`
+1. In HACS > Custom repositories, add `https://github.com/subich/ha-mapeheat`
    as **Integration**.
 2. Download **Mapeheat** and restart Home Assistant.
 3. In a **desktop browser**, open Settings > Devices & services > Add integration
@@ -40,7 +40,9 @@ automatic migration:
 
 1. Delete the old **NuHeat** entry under Settings > Devices & services.
 2. Update this repository in HACS and restart. If `custom_components/nuheat`
-   is still there, delete it and restart again.
+   is still there, delete it and restart again. The repository was renamed from
+   `subich/nuheat-mapeheat`; GitHub redirects the old URL, but if HACS can't find
+   it, remove the custom repository and add `https://github.com/subich/ha-mapeheat`.
 3. Add **Mapeheat** as above. Entities are recreated, usually with the same
    entity IDs. If one changed (for example it got a `_2` suffix), update the
    dashboards and automations that use it.
@@ -91,7 +93,7 @@ Earlier tags in this repository are not Mapeheat releases:
 
 ## Support
 
-Report problems in [issues](https://github.com/subich/nuheat-mapeheat/issues/new/choose).
+Report problems in [issues](https://github.com/subich/ha-mapeheat/issues/new/choose).
 Remove credentials, tokens, serial numbers, callback URLs and account details
 from anything you post.
 
