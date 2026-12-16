@@ -149,6 +149,43 @@ async def test_oauth_reauth_keeps_explicit_custom_provider(hass):
         )
 
 
+async def test_reauth_offers_picker_when_stored_provider_is_gone(hass):
+    """Reauth never silently picks a client when the entry's own was removed."""
+    hass.config.components.add("my")
+    assert await async_setup_component(hass, "application_credentials", {})
+    await async_import_client_credential(
+        hass,
+        DOMAIN,
+        ClientCredential("synthetic-custom-client", "synthetic-custom-secret"),
+        auth_domain="synthetic-custom",
+    )
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        title="Synthetic account",
+        version=1,
+        data={
+            "auth_implementation": "synthetic-removed",
+            "token": {"access_token": "synthetic-token"},
+        },
+        unique_id="synthetic-subject",
+    )
+    entry.add_to_hass(hass)
+    before = dict(entry.data)
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN,
+        context={"source": "reauth", "entry_id": entry.entry_id},
+        data=entry.data,
+    )
+    assert result["step_id"] == "reauth_confirm"
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
+    assert result["step_id"] == "pick_implementation"
+    assert set(await async_get_implementations(hass, DOMAIN)) == {
+        DOMAIN,
+        "synthetic-custom",
+    }
+    assert entry.data == before
+
+
 async def test_existing_community_provider_is_reused(hass):
     """Repeated startup preserves provider keys used by persisted OAuth entries."""
     from custom_components.mapeheat import async_setup

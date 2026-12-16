@@ -30,7 +30,7 @@ async def test_permission_failure_during_reauth_keeps_entry_and_registries(
     from pytest_homeassistant_custom_component.common import MockConfigEntry
     from homeassistant.helpers import entity_registry as er, device_registry as dr
     from .test_integration import oauth_data, oauth_implementation, ACCOUNT_SUBJECT
-    from .helpers import complete_oauth_flow, create_registry_records
+    from .helpers import complete_oauth_flow, create_customized_registry_records
 
     entry = MockConfigEntry(
         domain="mapeheat",
@@ -40,7 +40,7 @@ async def test_permission_failure_during_reauth_keeps_entry_and_registries(
         options={"synthetic": "kept"},
     )
     entry.add_to_hass(hass)
-    create_registry_records(hass, entry, "ABC123")
+    create_customized_registry_records(hass, entry, "ABC123")
     entities = dict(er.async_get(hass).entities)
     devices = deepcopy(list(dr.async_get(hass).devices))
     original = deepcopy(dict(entry.data))

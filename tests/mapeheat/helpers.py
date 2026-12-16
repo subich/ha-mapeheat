@@ -9,9 +9,11 @@ from homeassistant import config_entries
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers import (
+    area_registry as ar,
     config_entry_oauth2_flow,
     device_registry as dr,
     entity_registry as er,
+    label_registry as lr,
 )
 from homeassistant.helpers.config_entry_oauth2_flow import AbstractOAuth2Implementation
 
@@ -149,21 +151,37 @@ async def temperature_service(hass, entity, temperature):
     )
 
 
-def create_registry_records(
+def create_customized_registry_records(
     hass: HomeAssistant, entry: MockConfigEntry, serial_number: str
-) -> None:
-    """Create a device and a user-renamed climate entity for an entry."""
-    device = dr.async_get(hass).async_get_or_create(
+) -> tuple[er.RegistryEntry, dr.DeviceEntry]:
+    """Create a device and climate entity carrying every kind of user edit."""
+    entity_area = ar.async_get(hass).async_create(f"Entity {serial_number}")
+    device_area = ar.async_get(hass).async_create(f"Device {serial_number}")
+    label = lr.async_get(hass).async_create(f"Label {serial_number}")
+
+    device_registry = dr.async_get(hass)
+    device = device_registry.async_get_or_create(
         config_entry_id=entry.entry_id,
         identifiers={("mapeheat", serial_number)},
         manufacturer="Mapei",
         name=f"Floor {serial_number}",
         serial_number=serial_number,
     )
+    device = device_registry.async_update_device(
+        device.id,
+        area_id=device_area.id,
+        name_by_user=f"Custom device {serial_number}",
+    )
     entity_registry = er.async_get(hass)
     entity = entity_registry.async_get_or_create(
         "climate", "mapeheat", serial_number, config_entry=entry, device_id=device.id
     )
-    entity_registry.async_update_entity(
-        entity.entity_id, name=f"Custom entity {serial_number}"
+    entity = entity_registry.async_update_entity(
+        entity.entity_id,
+        area_id=entity_area.id,
+        icon="mdi:radiator",
+        labels={label.label_id},
+        name=f"Custom entity {serial_number}",
+        new_entity_id=f"climate.custom_{serial_number.lower()}",
     )
+    return entity, device

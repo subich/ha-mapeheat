@@ -92,7 +92,7 @@ ACCOUNT_SUBJECT = "synthetic-account-subject"
 
 
 def test_official_oauth_endpoints_and_scopes() -> None:
-    """Test OAuth constants point at the MapeHeat identity server and API."""
+    """Test OAuth constants point at the Mapeheat identity server and API."""
     assert AUTHORIZE_URL == "https://identity.mymapeheat.com/connect/authorize"
     assert TOKEN_URL == "https://identity.mymapeheat.com/connect/token"
     assert API_BASE_URL == "https://api.mymapeheat.com"
