@@ -9,7 +9,9 @@ backups and `.storage` files.
 ## Before changing behavior
 
 For a feature or a behavior fix, open an issue first and agree on the behavior
-and its failure cases. Typo and small doc fixes don't need one.
+and its failure cases. The rules the code follows today are in
+[docs/BEHAVIOR.md](docs/BEHAVIOR.md); update it in the same PR when behavior
+changes. Typo and small doc fixes don't need an issue.
 
 Keep these stable:
 

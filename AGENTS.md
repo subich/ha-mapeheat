@@ -5,6 +5,8 @@ Connect thermostats. It runs on the `chemelex-nuheat` library against
 `identity.mymapeheat.com` and `api.mymapeheat.com`. It started as a fork of
 kilo-WATT/nuheat-hacs-beta but no longer tracks it; port upstream fixes by hand.
 
+- Read `docs/BEHAVIOR.md` before changing controls, confirmation or
+  authentication, and update it when behavior changes.
 - Keep the `mapeheat` domain, config entry unique IDs (the OAuth account
   subject) and entity/device unique IDs (thermostat serial numbers) stable.
 - Use synthetic credentials, thermostat identifiers and examples. Keep private
